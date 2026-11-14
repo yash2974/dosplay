@@ -11,7 +11,37 @@
 <h1>Delete your TapOut account and data</h1>
 <p>This page is for players of <strong>TapOut</strong> by Dosplay (developer: Yash Bisht) who signed in with Google and want their account and data deleted.</p>
 
-<h2>How to request deletion</h2>
+<h2>Request deletion</h2>
+<form id="delete-form">
+  <p>
+    <label for="account-email">Email address of the Google account you used in TapOut</label><br>
+    <input type="email" id="account-email" name="email" required size="32" autocomplete="email">
+  </p>
+  <p>
+    <label for="note">Anything else we should know (optional)</label><br>
+    <textarea id="note" name="note" rows="3" cols="34"></textarea>
+  </p>
+  <p>
+    <label><input type="checkbox" id="confirm" required> I understand that my TapOut account and its data will be permanently deleted.</label>
+  </p>
+  <p><button type="submit">Request account deletion</button></p>
+</form>
+<p>The button opens your email app with the request filled in. Press send to submit it. Nothing is sent until you do.</p>
+<script>
+document.getElementById('delete-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('account-email').value.trim();
+  var note = document.getElementById('note').value.trim();
+  var body = 'Please delete my TapOut account and all data linked to it.\n\n' +
+    'Account email: ' + email + '\n' +
+    (note ? '\nNote: ' + note + '\n' : '');
+  window.location.href = 'mailto:yashbisht2004@gmail.com' +
+    '?subject=' + encodeURIComponent('Delete my TapOut account') +
+    '&body=' + encodeURIComponent(body);
+});
+</script>
+
+<h2>Or request it by email</h2>
 <ol>
   <li>Send an email to <a href="mailto:yashbisht2004@gmail.com?subject=Delete%20my%20TapOut%20account">yashbisht2004@gmail.com</a> with the subject "Delete my TapOut account".</li>
   <li>Send it from the email address of the Google account you used to sign in to TapOut, so that we can confirm the account is yours.</li>
